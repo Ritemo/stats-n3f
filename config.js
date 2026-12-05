@@ -3,6 +3,7 @@
 // À déposer une fois ; il n'y a normalement plus jamais besoin d'y toucher.
 self.APP = {
   id: "n3f",                         // préfixe des mémoires du téléphone et du cache (ne pas changer)
+  concoursUrl: "",                  // concours de pronos : adresse de l'application Web Google (voir README, « Concours de pronos »)
   titre: "Stats Hand N3F",           // nom de l'onglet du navigateur
   feminin: true,                     // accords : joueuses, buteuses, gardiennes
   marque: ["Nationale 3", "féminine", "Poule N3F, saison 2026-2027"],   // en-tête de l'accueil
