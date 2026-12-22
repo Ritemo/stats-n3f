@@ -11,7 +11,8 @@ Appli web (PWA) des statistiques du championnat de Nationale 3 féminine, saison
 |---|---|
 | `config.js` | Seul fichier propre à l'appli filles : titre, adresse CSV du Google Sheets, numéros d'onglets (gid), sujets de notification. |
 | `manifest.json`, `icon-*.png`, `logos/` | Nom, icônes et logos des clubs de la poule. |
-| `index.html`, `sw.js`, `tests/` | Identiques à ceux de `stats-hand`. Toute modification se fait d'abord dans `stats-hand`, puis les mêmes fichiers sont recopiés ici (par Claude, ou à la main avec **Add file > Upload files**). |
+| `index.html`, `app.css`, `js/`, `sw.js`, `tests/` | Identiques à ceux de `stats-hand`. Toute modification se fait d'abord dans `stats-hand` ; le robot de synchronisation les recopie ici dans les 15 minutes (Claude le fait aussi aussitôt). |
+| `.github/workflows/sync-hand.yml` | Robot de synchronisation : vérifie toutes les 15 minutes que le code commun est identique à celui de `stats-hand`, le recopie sinon, puis lance la vérification et la mise en ligne. Bouton **Run workflow** pour le lancer tout de suite. Alerte ntfy en cas d'échec. |
 | `.github/workflows/verif-deploy.yml` | Test puis mise en ligne à chaque modification (même fonctionnement que les garçons), y compris après une synchronisation. |
 
 Le robot qui remplit le Google Sheets des filles tourne depuis `stats-hand` (fichier `robot-fdm/robot/config_n3f.json`, variable `ROBOT_MODE_N3F`).
